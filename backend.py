@@ -207,6 +207,8 @@ graph.add_edge("final_agent", END)
 # =========================
 # PostgreSQL Checkpointer
 # =========================
+
+
 DATABASE_URL = get_database_url()
 
 _conn = psycopg.connect(
@@ -217,8 +219,8 @@ _conn = psycopg.connect(
 
 checkpointer = PostgresSaver(_conn)
 checkpointer.setup()
-
 travel_graph = graph.compile(checkpointer=checkpointer)
+#travel_graph = graph.compile()
 
 
 
