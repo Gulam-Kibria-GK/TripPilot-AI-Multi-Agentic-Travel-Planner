@@ -1,0 +1,160 @@
+test case
+
+- Plan a 5-day trip to Paris from London for 2 adults with a budget of £1,000.
+- Plan a 2-day trip to Rome from London for one person, including flights, budget hotels and sightseeing.
+- Plan a 2-day budget-friendly trip from London to Paris for 2 adults. Travel in June 2027. My total budget is £1,500 for both travellers. Include available flight information, budget hotel suggestions with booking links, a chronological day-by-day itinerary, transport between cities, estimated daily costs and a complete budget breakdown. Prioritise affordable accommodation and popular attractions. Clearly distinguish estimated prices from confirmed information.
+- Plan a 2-day trip to Paris from London.
+- Plan a 5 days Dubai trip from Dhaka with flights, hotels and sightseeing.
+- Plan a 2-day trip to bangladesh from London.
+- plan a complete 3 days london trip from bangladesh including flights, hotels and sightseeing under 10 lakhs
+
+1. Groq API – AI Brain
+
+Groq provides access to the Large Language Model (LLM) used by TripPilot.
+- Understands the user's travel request.
+- Processes flight and hotel research.
+- Generates day-by-day itineraries.
+- Produces the final travel plan.
+api: ChatGroq with openai/gpt-oss-120b.
+
+
+
+2. AviationStack API – Flight Information
+
+Provides flight-related data through an API.
+- Retrieves available flight information.
+- Provides airline and flight numbers.
+- Provides departure and arrival information.
+- Provides flight status and schedules where available.
+Important: It does not generally provide flight ticket prices or confirm bookable seats.
+
+
+3. Tavily API – Web Research
+
+Tavily searches the web and returns relevant information.
+- Searches for hotels and accommodation.
+- Finds destination information.
+- Retrieves travel-related information.
+- Provides website links and search-result summaries.
+Important: Used by the hotel research agent to find hotel suggestions.
+
+Important: Search results do not guarantee hotel prices or availability.
+
+
+4. Render – Cloud Hosting and Database
+
+Render provides cloud infrastructure for your application.
+- Hosts your FastAPI backend online.
+- Runs your application without requiring your local computer.
+- Provides managed PostgreSQL database hosting.
+Important: Render hosts the backend and PostgreSQL database
+
+
+5. PostgreSQL – Data Storage
+
+PostgreSQL is a relational database management system.
+- Stores application data.
+- Supports persistent conversation and workflow storage.
+- Works with LangGraph checkpointing.
+- Allows previous workflow states to be retrieved.
+In your project: DATABASE_URL connects your backend to Render PostgreSQL.
+
+
+6. LangSmith – Monitoring and Debugging
+
+LangSmith helps monitor and trace your AI application.
+- Tracks agent execution.
+- Records LLM calls and workflow steps.
+- Helps identify errors.
+- Helps analyse execution time and token usage.
+In your project: The TripPilot project name identifies your tracing project.
+
+
+
+promt 1:
+
+"""
+Generate the final travel response for the user.
+
+User Request:
+{state['user_query']}
+
+Flights:
+{state['flight_results']}
+
+Hotels:
+{state['hotel_results']}
+
+Itinerary:
+{state['itinerary']}
+
+Format the final answer beautifully using these sections:
+
+1. Trip Summary
+2. Flight Information
+3. Hotel Suggestions
+4. Day-by-Day Itinerary
+5. Estimated Budget
+6. Final Recommendations
+
+Important:
+- Be clear and practical.
+- Mention that live flight API may not provide ticket prices if pricing is unavailable.
+- Keep the response useful for real travel planning.
+"""
+
+
+
+promt 2:
+
+
+"""
+Create a travel plan using the following information.
+
+REQUEST:
+{state['user_query']}
+
+FLIGHTS:
+{state['flight_results']}
+
+HOTELS:
+{state['hotel_results']}
+
+ITINERARY:
+{state['itinerary'][:4000]}
+
+## 1. Trip Summary
+## 2. Flight Information
+
+## 3. Hotel Suggestions
+| **City** | **Hotel (budget)** | **Location** | **Approx. price (BDT/night)** | **Key features** | **Booking link** |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+
+## 4. Day-by-Day Itinerary
+| **Day** | **City** | **Activities & Sightseeing** | **Locations** | **Transport** | **Daily cost** |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+
+Give each day and hotel a separate row. Keep itinerary days in chronological order.
+
+## 5. Estimated Budget
+| **Expense** | **Estimated cost** | **Details** |
+| :--- | :--- | :--- |
+| Flights | | |
+| Hotels | | |
+| Food | | |
+| Transport | | |
+| Activities | | |
+| Visa & insurance | | |
+| Other | | |
+| **Total** | | |
+
+IMPORTANT:
+- Complete all five sections.
+- Use Markdown tables.
+- Preserve important available information.
+- Never invent prices, links or schedules.
+- Mark missing information as "Not available".
+- Distinguish estimates from confirmed prices.
+- Use the requested currency.
+- End with a short conclusion.
+"""
