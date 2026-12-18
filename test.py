@@ -2,11 +2,10 @@ from tools.tavily_tool import tavily_search
 from tools.flight_tool import search_flights
 from backend import run_travel_agent
 
-# res = tavily_search("Best hotels in India")
+# res = search_flights("Plan a 2 days dubai trip from Bangladesh")
 # print(res)
 
-# plan a complete 7 days london trip from bangladesh including flights, hotels and sightseeing under 10 lakhs
-# res = search_flights("Plan a 7 days Nepal trip from Bangladesh")
+# res = tavily_search("Best hotels in dubai")
 # print(res)
 
 user_input = input("Enter travel request: ")

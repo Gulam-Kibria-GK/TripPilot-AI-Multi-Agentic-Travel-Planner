@@ -95,7 +95,7 @@ def flight_agent(state: TravelState):
 def hotel_agent(state: TravelState):
     query = f"Best hotels for {state['user_query']}"
     hotel_results = tavily_search(query)
-    hotel_results = hotel_results[:2000]
+    # hotel_results = hotel_results[:2000]
 
     return {
         "hotel_results": hotel_results,
@@ -148,55 +148,34 @@ Make the itinerary practical, budget-aware, and easy to follow.
 def final_agent(state: TravelState):
     
     final_prompt = f"""
-Create a travel plan using the following information.
+Generate the final travel response for the user.
 
-REQUEST:
+User Request:
 {state['user_query']}
 
-FLIGHTS:
+Flights:
 {state['flight_results']}
 
-HOTELS:
+Hotels:
 {state['hotel_results']}
 
-ITINERARY:
-{state['itinerary'][:4000]}
+Itinerary:
+{state['itinerary']}
 
-## 1. Trip Summary
-## 2. Flight Information
+Format the final answer beautifully using these sections:
 
-## 3. Hotel Suggestions
-| **City** | **Hotel (budget)** | **Location** | **Approx. price (BDT/night)** | **Key features** | **Booking link** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
+1. Trip Summary
+2. Flight Information
+3. Hotel Suggestions with booking links
+4. Day-by-Day Itinerary each day in one row with the following details:
+5. Estimated Budget
 
-## 4. Day-by-Day Itinerary
-| **Day** | **City** | **Activities & Sightseeing** | **Locations** | **Transport** | **Daily cost** |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-
-Give each day and hotel a separate row. Keep itinerary days in chronological order.
-
-## 5. Estimated Budget
-| **Expense** | **Estimated cost** | **Details** |
-| :--- | :--- | :--- |
-| Flights | | |
-| Hotels | | |
-| Food | | |
-| Transport | | |
-| Activities | | |
-| Visa & insurance | | |
-| Other | | |
-| **Total** | | |
-
-IMPORTANT:
-- Complete all five sections.
-- Use Markdown tables.
-- Preserve important available information.
-- Never invent prices, links or schedules.
-- Mark missing information as "Not available".
-- Distinguish estimates from confirmed prices.
-- Use the requested currency.
-- End with a short conclusion.
+Important:
+- Be clear and practical.
+- Mention that live flight API may not provide ticket prices if pricing is unavailable.
+- Keep the response useful for real travel planning.
 """
+
 
 
 
